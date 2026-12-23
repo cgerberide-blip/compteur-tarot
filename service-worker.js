@@ -1,4 +1,4 @@
-const CACHE_NAME = "tarot-entre-amis-v77-pwa-1";
+const CACHE_NAME = "tarot-entre-amis-v86-pwa-1";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -36,7 +36,7 @@ self.addEventListener("fetch", event => {
       fetch(event.request)
         .then(response => {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put("./index.html", copy));
+          if (response.ok) event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.put("./index.html", copy)));
           return response;
         })
         .catch(() => caches.match("./index.html"))
