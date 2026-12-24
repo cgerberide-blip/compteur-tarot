@@ -1,4 +1,4 @@
-const CACHE_NAME = "tarot-entre-amis-v95-pwa-1";
+const CACHE_NAME = "tarot-entre-amis-v96-pwa-1";
 const APP_SHELL = [
   "./",
   "./index.html",
